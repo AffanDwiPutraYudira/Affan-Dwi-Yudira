@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Affan is a taekwondo athlete and aspiring medical engineer from Indonesia. See his achievements, projects and contact details.">
+<title>Affan's Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a one-page portfolio on white with red as the single accent. The hero ends in an ECG strip drawn on red-grid paper, and the contact block is a solid red band. */
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --ink: #26181A;
+  --muted: #6B5659;
+  --line: #EBD9DA;
+  --accent: #C8102E;
+  --accent-soft: #FCE8EA;
+  --on-accent: #FFFFFF;
+  --on-accent-muted: rgba(255, 255, 255, 0.88);
+  --grid-minor: rgba(200, 16, 46, 0.08);
+  --grid-major: rgba(200, 16, 46, 0.2);
+  --ph: #7A4E00;
+  --ph-bg: #FFF1CF;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--bg);
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Header */
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-block: 12px;
+}
+.brand { font: 700 1.25rem/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.nav a {
+  font: 500 0.75rem/1.6 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+.nav a:hover { color: var(--accent); }
+
+/* Hero */
+.hero .wrap { padding-block: clamp(40px, 8vw, 88px) clamp(32px, 5vw, 56px); }
+.hero h1 {
+  font: 700 clamp(3.4rem, 12vw, 7.5rem)/0.95 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lead { max-width: 36rem; margin-top: 24px; font-size: 1.25rem; line-height: 1.55; }
+.readouts { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-top: 36px; }
+.readouts dt {
+  font: 500 0.6875rem/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.readouts dd { font-weight: 500; }
+
+/* ECG paper: minor squares every 1 mm, major squares every 5 mm */
+.trace {
+  position: relative;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+}
+.trace svg { display: block; width: 100%; height: 140px; }
+.trace path { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.trace .base { stroke-width: 2; opacity: 0.45; }
+.trace .sweep { stroke-width: 3.5; stroke-dasharray: 14 86; animation: sweep 4.5s linear infinite; }
+@keyframes sweep { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+.trace .tag {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: 6px;
+  padding: 0 4px;
+  background: var(--surface);
+  font: 400 0.6875rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* Sections */
+section { padding-block: clamp(48px, 8vw, 96px); border-bottom: 1px solid var(--line); }
+section[id] { scroll-margin-top: 64px; }
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 24px 48px;
+}
+.split > * { min-width: 0; }
+h2 {
+  font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.prose { display: grid; gap: 16px; max-width: 60ch; }
+.muted { color: var(--muted); }
+
+/* Placeholders the owner replaces */
+.ph {
+  color: var(--ph);
+  background: var(--ph-bg);
+  border-radius: 3px;
+  padding: 0 0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Achievements */
+.rows li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 4px 16px;
+  padding-block: 22px;
+  border-top: 1px solid var(--line);
+}
+.rows li:last-child { border-bottom: 1px solid var(--line); }
+.year { font: 500 0.875rem/1.9 var(--font-mono); color: var(--muted); }
+.rows h3, .skills h3, .stages h3, .card h3 { font: 600 1.25rem/1.3 var(--font-display); letter-spacing: -0.01em; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
+.result {
+  font: 500 0.6875rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.result.first { background: var(--accent); color: var(--on-accent); }
+.result.plain { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.cat { font: 400 0.75rem/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.rows .detail { margin-top: 8px; color: var(--muted); }
+
+/* Projects */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.card.empty { background: transparent; border-style: dashed; }
+.pill {
+  align-self: flex-start;
+  font: 500 0.6875rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.card p { color: var(--muted); }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 28px 32px; }
+.skills li { padding-top: 14px; border-top: 1px solid var(--line); }
+.skills p { margin-top: 6px; color: var(--muted); font-size: 0.9375rem; line-height: 1.55; }
+
+/* Path */
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 28px 32px; }
+.stages li { padding-top: 14px; border-top: 2px solid var(--line); }
+.stages li.now { border-top-color: var(--accent); }
+.stage-label {
+  font: 500 0.6875rem/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stages li.now .stage-label { color: var(--accent); }
+.stages h3 { margin-top: 6px; }
+.stages p { margin-top: 6px; color: var(--muted); font-size: 0.9375rem; line-height: 1.55; }
+
+/* Red band: contact and footer */
+.band { background: var(--accent); color: var(--on-accent); }
+.band section { border-bottom: 0; }
+.band .muted { color: var(--on-accent-muted); }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 8px; }
+.mail code { font: 500 1rem/1.4 var(--font-mono); overflow-wrap: anywhere; }
+.btn {
+  font: 500 0.75rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border: 1px solid var(--on-accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn:hover { background: var(--on-accent); color: var(--accent); }
+.band a:focus-visible, .band button:focus-visible { outline-color: var(--on-accent); }
+
+footer { border-top: 1px solid rgba(255, 255, 255, 0.3); }
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 24px;
+  font: 400 0.75rem/1.6 var(--font-mono);
+  color: var(--on-accent-muted);
+}
+
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .rows li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .trace .sweep { animation: none; display: none; }
+  .trace .base { opacity: 0.9; }
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Affan</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Learning</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>I'm Affan.</h1>
+      <p class="lead">A Grade 12 student and taekwondo athlete from Indonesia, working toward a career in medical engineering. This site shows who I am, what I have achieved, and what I'm building.</p>
+      <dl class="readouts">
+        <div><dt>Level</dt><dd>Grade 12</dd></div>
+        <div><dt>From</dt><dd>Indonesia</dd></div>
+        <div><dt>Sport</dt><dd>Taekwondo</dd></div>
+        <div><dt>Goal</dt><dd>Medical engineer</dd></div>
+      </dl>
+    </div>
+    <div class="trace" role="img" aria-label="Decorative heartbeat trace">
+      <svg viewBox="0 0 1068 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="base" d="M0 70 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58"/>
+        <path class="sweep" pathLength="100" d="M0 70 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58 h40 l6 -6 l6 6 h14 l4 6 l6 -46 l6 56 l4 -16 h18 l8 -10 l8 10 h58"/>
+      </svg>
+      <span class="tag">LEAD II · 25 mm/s</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap split">
+      <h2>About me</h2>
+      <div class="prose">
+        <p>I'm in my last year of high school in Indonesia, and I want to become a medical engineer. That means designing and improving the devices that doctors and patients rely on, such as monitors, scanners and tools that help people manage their health.</p>
+        <p>I'm competent in both academics and sports. In the classroom, I took part in the Biology OSN in 2026. In taekwondo, I won 1st place in 2024 and two 3rd places in 2025.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap split">
+      <h2>Achievements</h2>
+      <ul class="rows">
+        <li>
+          <span class="year">2026</span>
+          <div>
+            <h3>Olimpiade Sains Nasional (OSN), Biology</h3>
+            <div class="meta"><span class="result plain">Participant</span><span class="cat">Biology</span></div>
+            <p class="detail">National Science Olympiad, Kabupaten Sidoarjo level.</p>
+          </div>
+        </li>
+        <li>
+          <span class="year">2025</span>
+          <div>
+            <h3>Indonesian Taekwondo Championship</h3>
+            <div class="meta"><span class="result">3rd place</span><span class="cat">Taekwondo</span></div>
+            <p class="detail">51 kg, junior prestasi class.</p>
+          </div>
+        </li>
+        <li>
+          <span class="year">2025</span>
+          <div>
+            <h3>POPDA</h3>
+            <div class="meta"><span class="result">3rd place</span><span class="cat">Taekwondo</span></div>
+            <p class="detail">Pekan Olahraga Pelajar Daerah, the regional student sports week. 51 kg, junior prestasi class.</p>
+          </div>
+        </li>
+        <li>
+          <span class="year">2024</span>
+          <div>
+            <h3>UGM Taekwondo Championship</h3>
+            <div class="meta"><span class="result first">1st place</span><span class="cat">Taekwondo · Champion</span></div>
+            <p class="detail">48 kg, junior prestasi class.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap split">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="pill">In progress</span>
+          <h3>Pill reminder</h3>
+          <p>A device idea that helps people take their medicine on time. I'm planning and building it step by step.</p>
+        </article>
+        <article class="card">
+          <span class="pill">Next project</span>
+          <h3>AI for medical equipment</h3>
+          <p>An AI automation that connects to medical equipment and analyzes its readings, aiming to give an accurate disease analysis as its output.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap split">
+      <h2>What I'm learning</h2>
+      <ul class="skills">
+        <li><h3>Biology</h3><p>How the body works, so a device fits the person using it.</p></li>
+        <li><h3>Physics</h3><p>Signals, forces and circuits behind every medical instrument.</p></li>
+        <li><h3>Mathematics</h3><p>Measuring, modelling and checking that results are right.</p></li>
+        <li><h3>Electronics</h3><p>Sensors, batteries and microcontrollers.</p></li>
+        <li><h3>Programming</h3><p>The software that runs inside the device.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="wrap split">
+      <h2>Where I'm headed</h2>
+      <ul class="stages">
+        <li class="now">
+          <span class="stage-label">Now</span>
+          <h3>Finish Grade 12</h3>
+          <p>Build a strong base in biology, physics and mathematics.</p>
+        </li>
+        <li>
+          <span class="stage-label">Next</span>
+          <h3>Study at ITS</h3>
+          <p>Medical Engineering study program at Institut Teknologi Sepuluh Nopember (ITS).</p>
+        </li>
+        <li>
+          <span class="stage-label">Later</span>
+          <h3>Medical engineer</h3>
+          <p>Design and improve devices that doctors and patients use every day.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="band">
+    <section id="contact">
+      <div class="wrap split">
+        <h2>Contact</h2>
+        <div class="prose">
+          <p>Want to talk about medical technology, a project, or a school opportunity? Send me a message.</p>
+          <div class="mail">
+            <code id="email">putrayudiraa@gmail.com</code>
+            <button class="btn" id="copy" type="button">Copy</button>
+          </div>
+          <p>Instagram: <a href="https://www.instagram.com/affandwy/" rel="noopener">@affandwy</a></p>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="wrap">
+        <span>Affan · Grade 12 · Indonesia</span>
+        <span>Updated December 2026</span>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var el = document.getElementById('email');
+  btn.addEventListener('click', function () {
+    var text = el.textContent.trim();
+    var reset = function () { setTimeout(function () { btn.textContent = 'Copy'; }, 2000); };
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = 'Press Ctrl+C';
+      reset();
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'Copied';
+        reset();
+      }, fallback);
+    } catch (e) {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>
